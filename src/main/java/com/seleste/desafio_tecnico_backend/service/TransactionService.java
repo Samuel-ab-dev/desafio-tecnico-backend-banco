@@ -33,4 +33,8 @@ public class TransactionService {
         }
         userService.validateTransaction(sender, inDTO.amount());
     }
+
+    public boolean authorizeTransaction(UserEntity sender, BigDecimal value) {
+        
+    }
 }
