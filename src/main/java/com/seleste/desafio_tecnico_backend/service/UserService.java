@@ -1,4 +1,48 @@
 package com.seleste.desafio_tecnico_backend.service;
 
+import com.seleste.desafio_tecnico_backend.business.converter.UserConverter;
+import com.seleste.desafio_tecnico_backend.business.request.UserInDTO;
+import com.seleste.desafio_tecnico_backend.business.response.UserOutDTO;
+import com.seleste.desafio_tecnico_backend.entities.UserEntity;
+import com.seleste.desafio_tecnico_backend.infrastructure.enums.UserTypes;
+import com.seleste.desafio_tecnico_backend.infrastructure.exceptions.InsufficientBalanceException;
+import com.seleste.desafio_tecnico_backend.infrastructure.exceptions.ResourceNotFoundException;
+import com.seleste.desafio_tecnico_backend.infrastructure.exceptions.UnauthorizedException;
+import com.seleste.desafio_tecnico_backend.repositories.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.math.BigDecimal;
+
+@Service
+@RequiredArgsConstructor
 public class UserService {
+    private final UserRepository repository;
+    private final UserConverter converter;
+
+    public void validateTransaction(UserEntity sender, BigDecimal amount) {
+        if (sender.getUserTypes() == UserTypes.MERCHANT) {
+            throw new UnauthorizedException("Usuário lojista não é autorizado a realizar transações");
+        }
+        if (sender.getBalance().compareTo(amount) < 0) {
+            throw new InsufficientBalanceException("Saldo de envio insuficiente");
+        }
+    }
+
+    public UserEntity getUserEntityById(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Usuário não encontrado"));
+    }
+
+
+    public UserOutDTO findUserById(Long id) {
+        return converter.toUserOutDto(getUserEntityById(id));
+    }
+
+    public UserOutDTO saveUser(UserInDTO inDTO) {
+        UserEntity user = converter.toUserEntity(inDTO);
+        UserEntity savedUser = repository.save(user);
+        return converter.toUserOutDto(savedUser);
+    }
 }

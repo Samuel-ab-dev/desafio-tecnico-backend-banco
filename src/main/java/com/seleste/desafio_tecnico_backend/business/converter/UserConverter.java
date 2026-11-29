@@ -1,0 +1,27 @@
+package com.seleste.desafio_tecnico_backend.business.converter;
+
+import com.seleste.desafio_tecnico_backend.business.request.UserInDTO;
+import com.seleste.desafio_tecnico_backend.business.response.UserOutDTO;
+import com.seleste.desafio_tecnico_backend.entities.UserEntity;
+import org.mapstruct.Mapper;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring")
+public interface UserConverter {
+    //request converter
+    UserEntity toUserEntity(UserInDTO dto);
+
+    UserInDTO toUserInDto(UserEntity entity);
+
+    List<UserEntity> toUserEntityList(List<UserInDTO> dto);
+
+    List<UserInDTO> toUserInDtoList(List<UserEntity> entity);
+
+    //response converter
+    UserEntity toUserEntity(UserOutDTO dto);
+
+    UserOutDTO toUserOutDto(UserEntity entity);
+
+    List<UserOutDTO> toUserOutDTOList(List<UserEntity> entity);
+}
