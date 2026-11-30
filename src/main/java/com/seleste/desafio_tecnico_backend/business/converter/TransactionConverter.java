@@ -1,28 +1,46 @@
 package com.seleste.desafio_tecnico_backend.business.converter;
 
 import com.seleste.desafio_tecnico_backend.business.request.TransactionInDTO;
-import com.seleste.desafio_tecnico_backend.business.request.UserInDTO;
 import com.seleste.desafio_tecnico_backend.business.response.TransactionOutDTO;
-import com.seleste.desafio_tecnico_backend.business.response.UserOutDTO;
 import com.seleste.desafio_tecnico_backend.entities.TransactionEntity;
 import com.seleste.desafio_tecnico_backend.entities.UserEntity;
+import org.mapstruct.Context;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface TransactionConverter {
     //request converter
-    TransactionEntity toTransactionEntity(TransactionInDTO dto);
+    TransactionEntity toTransactionEntity(TransactionInDTO dto,
+                                          @Context UserEntity sender,
+                                          UserEntity receiver);
 
     TransactionInDTO toTransactionInDTO(TransactionEntity entity);
 
-    List<TransactionEntity> toTransactionEntityList(List<TransactionInDTO> dto);
+    default List<TransactionEntity> toTransactionEntityList(List<TransactionInDTO> dto,
+                                                            UserEntity sender,
+                                                            UserEntity receiver) {
+
+        if (dto == null) {
+            return null;
+        }
+
+        return dto.stream()
+                .map(item -> toTransactionEntity(item, sender, receiver))
+                .toList();
+    }
 
     List<TransactionInDTO> toTransactionInDTOList(List<TransactionEntity> entity);
 
     //response converter
-    TransactionEntity toTransactionEntity(TransactionOutDTO dto);
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "sender", source = "sender")
+    @Mapping(target = "receiver", source = "receiver")
+    TransactionEntity toTransactionEntity(TransactionOutDTO dto,
+                                          UserEntity sender,
+                                          UserEntity receiver);
 
     TransactionOutDTO toTransactionOutDTO(TransactionEntity entity);
 

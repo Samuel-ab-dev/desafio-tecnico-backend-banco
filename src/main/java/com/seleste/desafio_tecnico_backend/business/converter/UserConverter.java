@@ -4,12 +4,14 @@ import com.seleste.desafio_tecnico_backend.business.request.UserInDTO;
 import com.seleste.desafio_tecnico_backend.business.response.UserOutDTO;
 import com.seleste.desafio_tecnico_backend.entities.UserEntity;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 import java.util.List;
 
 @Mapper(componentModel = "spring")
 public interface UserConverter {
     //request converter
+    @Mapping(target = "id", ignore = true)
     UserEntity toUserEntity(UserInDTO dto);
 
     UserInDTO toUserInDto(UserEntity entity);
