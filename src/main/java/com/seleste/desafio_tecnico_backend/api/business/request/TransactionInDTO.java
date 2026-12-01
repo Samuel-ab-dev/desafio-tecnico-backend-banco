@@ -1,4 +1,4 @@
-package com.seleste.desafio_tecnico_backend.business.request;
+package com.seleste.desafio_tecnico_backend.api.business.request;
 
 import com.seleste.desafio_tecnico_backend.entities.UserEntity;
 

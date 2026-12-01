@@ -1,7 +1,7 @@
-package com.seleste.desafio_tecnico_backend.infrastructure.controller;
+package com.seleste.desafio_tecnico_backend.api.controller;
 
-import com.seleste.desafio_tecnico_backend.business.request.UserInDTO;
-import com.seleste.desafio_tecnico_backend.business.response.UserOutDTO;
+import com.seleste.desafio_tecnico_backend.api.business.request.UserInDTO;
+import com.seleste.desafio_tecnico_backend.api.business.response.UserOutDTO;
 import com.seleste.desafio_tecnico_backend.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
