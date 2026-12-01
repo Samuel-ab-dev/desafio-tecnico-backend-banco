@@ -1,4 +1,4 @@
-package com.seleste.desafio_tecnico_backend.business.response;
+package com.seleste.desafio_tecnico_backend.api.business.response;
 
 import com.seleste.desafio_tecnico_backend.infrastructure.enums.UserTypes;
 

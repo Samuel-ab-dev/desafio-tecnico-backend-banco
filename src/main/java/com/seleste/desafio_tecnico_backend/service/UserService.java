@@ -1,8 +1,8 @@
 package com.seleste.desafio_tecnico_backend.service;
 
-import com.seleste.desafio_tecnico_backend.business.converter.UserConverter;
-import com.seleste.desafio_tecnico_backend.business.request.UserInDTO;
-import com.seleste.desafio_tecnico_backend.business.response.UserOutDTO;
+import com.seleste.desafio_tecnico_backend.api.business.converter.UserConverter;
+import com.seleste.desafio_tecnico_backend.api.business.request.UserInDTO;
+import com.seleste.desafio_tecnico_backend.api.business.response.UserOutDTO;
 import com.seleste.desafio_tecnico_backend.entities.UserEntity;
 import com.seleste.desafio_tecnico_backend.infrastructure.enums.UserTypes;
 import com.seleste.desafio_tecnico_backend.infrastructure.exceptions.IllegalArgumentException;

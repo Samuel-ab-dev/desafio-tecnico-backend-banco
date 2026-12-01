@@ -1,8 +1,8 @@
 package com.seleste.desafio_tecnico_backend.service;
 
-import com.seleste.desafio_tecnico_backend.business.converter.TransactionConverter;
-import com.seleste.desafio_tecnico_backend.business.request.TransactionInDTO;
-import com.seleste.desafio_tecnico_backend.business.response.TransactionOutDTO;
+import com.seleste.desafio_tecnico_backend.api.business.converter.TransactionConverter;
+import com.seleste.desafio_tecnico_backend.api.business.request.TransactionInDTO;
+import com.seleste.desafio_tecnico_backend.api.business.response.TransactionOutDTO;
 import com.seleste.desafio_tecnico_backend.entities.TransactionEntity;
 import com.seleste.desafio_tecnico_backend.entities.UserEntity;
 import com.seleste.desafio_tecnico_backend.infrastructure.exceptions.InvalidTransactionException;
@@ -42,7 +42,7 @@ public class TransactionService {
         UserEntity sender = userService.getUserEntityById(inDTO.sender().getId());
         UserEntity receiver = userService.getUserEntityById(inDTO.receiver().getId());
         if (sender.getId().equals(receiver.getId())) {
-            throw new UnauthorizedException("Não é permitido transferência para o mesmo usuário.");
+            throw new InvalidTransactionException("Não é permitido transferência para o mesmo usuário.");
         }
         userService.validateTransaction(sender, inDTO.amount());
 

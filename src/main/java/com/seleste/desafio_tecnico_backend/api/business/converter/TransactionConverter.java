@@ -1,7 +1,7 @@
-package com.seleste.desafio_tecnico_backend.business.converter;
+package com.seleste.desafio_tecnico_backend.api.business.converter;
 
-import com.seleste.desafio_tecnico_backend.business.request.TransactionInDTO;
-import com.seleste.desafio_tecnico_backend.business.response.TransactionOutDTO;
+import com.seleste.desafio_tecnico_backend.api.business.request.TransactionInDTO;
+import com.seleste.desafio_tecnico_backend.api.business.response.TransactionOutDTO;
 import com.seleste.desafio_tecnico_backend.entities.TransactionEntity;
 import com.seleste.desafio_tecnico_backend.entities.UserEntity;
 import org.mapstruct.Context;

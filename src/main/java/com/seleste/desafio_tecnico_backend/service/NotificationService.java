@@ -1,6 +1,6 @@
 package com.seleste.desafio_tecnico_backend.service;
 
-import com.seleste.desafio_tecnico_backend.business.request.NotificationInDTO;
+import com.seleste.desafio_tecnico_backend.api.business.request.NotificationInDTO;
 import com.seleste.desafio_tecnico_backend.entities.UserEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
