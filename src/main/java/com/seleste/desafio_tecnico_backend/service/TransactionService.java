@@ -17,6 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -39,8 +41,8 @@ public class TransactionService {
             throw new InvalidTransactionException("O valor deve ser maior que zero");
         }
 
-        UserEntity sender = userService.getUserEntityById(inDTO.sender().getId());
-        UserEntity receiver = userService.getUserEntityById(inDTO.receiver().getId());
+        UserEntity sender = userService.getUserEntityByID(inDTO.senderId());
+        UserEntity receiver = userService.getUserEntityByID(inDTO.receiverId());
         if (sender.getId().equals(receiver.getId())) {
             throw new InvalidTransactionException("Não é permitido transferência para o mesmo usuário.");
         }
@@ -80,5 +82,27 @@ public class TransactionService {
             return Boolean.TRUE.equals(data.get("authorization"));
         }
         return false;
+    }
+
+    @Transactional(readOnly = true)
+    public List<TransactionOutDTO> findTransaction(LocalDateTime initialDate,
+                                                   LocalDateTime finishDate) {
+
+        if (initialDate == null || finishDate == null) {
+            throw new IllegalArgumentException(
+                    "As datas inicial e final são obrigatórias."
+            );
+        }
+
+        if (initialDate.isAfter(finishDate)) {
+            throw new IllegalArgumentException(
+                    "A data inicial não pode ser posterior à data final."
+            );
+        }
+
+        List<TransactionEntity> transactions = this.repository.findByTimestampBetween(initialDate,
+                finishDate);
+
+            return this.converter.toTransactionOutDTOList(transactions);
     }
 }

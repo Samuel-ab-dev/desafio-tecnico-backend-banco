@@ -26,4 +26,11 @@ public class UserController {
         List<UserOutDTO> users = this.service.getAllUsers();
         return ResponseEntity.ok(users);
     }
+
+    @GetMapping("/find")
+    public ResponseEntity<UserOutDTO> getUserByID(@RequestParam("id")
+                                                      Long id) {
+        UserOutDTO user = this.service.findUserByID(id);
+        return ResponseEntity.ok(user);
+    }
 }

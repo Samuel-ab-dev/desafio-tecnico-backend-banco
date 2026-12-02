@@ -9,13 +9,13 @@ import java.time.LocalDateTime;
 public class TransactionInDTOFixture {
     public static TransactionInDTO build(
             BigDecimal amount,
-            UserEntity sender,
-            UserEntity receiver,
+            Long receiverId,
+            Long senderId,
             LocalDateTime timestamp
     ) {
         return new TransactionInDTO(amount,
-                sender,
-                receiver,
+                receiverId,
+                senderId,
                 timestamp);
     }
 }

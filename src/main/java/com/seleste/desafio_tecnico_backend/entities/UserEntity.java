@@ -30,6 +30,7 @@ public class UserEntity {
     private String password;
     @Column(name = "balance")
     private BigDecimal balance;
+    @Enumerated(EnumType.STRING)
     @Column(name = "userType")
     private UserTypes userTypes;
 }
