@@ -31,15 +31,24 @@ public class UserService {
         }
     }
 
-    public UserEntity getUserEntityById(Long id) {
-        return repository.findById(id)
+    public UserEntity getUserEntityByDocumentation(String documentation) {
+        return repository.findUserByDocumentation(documentation)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("Usuário não encontrado"));
     }
 
 
-    public UserOutDTO findUserById(Long id) {
-        return converter.toUserOutDto(getUserEntityById(id));
+    public UserOutDTO findUserByDocumentation(String documentation) {
+        return converter.toUserOutDto(getUserEntityByDocumentation(documentation));
+    }
+
+    public UserEntity getUserEntityByID(Long id) {
+        return repository.findUserById(id).orElseThrow(() ->
+                new ResourceNotFoundException("Usuário não encontrado"));
+    }
+
+    public UserOutDTO findUserByID(Long id) {
+        return converter.toUserOutDto(getUserEntityByID(id));
     }
 
     public UserOutDTO saveUser(UserInDTO inDTO) {

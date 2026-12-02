@@ -1,14 +1,15 @@
 package com.seleste.desafio_tecnico_backend.api.business.request;
 
-import com.seleste.desafio_tecnico_backend.entities.UserEntity;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public record TransactionInDTO(
         BigDecimal amount,
-        UserEntity sender,
-        UserEntity receiver,
+        Long receiverId,
+        Long senderId,
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
         LocalDateTime timestamp
 ) {
 }
