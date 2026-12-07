@@ -12,7 +12,6 @@ public class UserOutDTOFixture {
             String lastName,
             String email,
             String documentation,
-            String password,
             BigDecimal balance,
             UserTypes userTypes
     ) {
@@ -22,7 +21,6 @@ public class UserOutDTOFixture {
                 lastName,
                 email,
                 documentation,
-                password,
                 balance,
                 userTypes);
     }

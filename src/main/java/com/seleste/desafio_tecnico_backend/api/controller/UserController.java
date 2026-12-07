@@ -21,7 +21,7 @@ public class UserController {
     @PostMapping
     @Operation(summary = "Create User",
             description = "Cria um novo usuário.")
-    @ApiResponse(responseCode = "200", description = "Usuário criado com sucesso")
+    @ApiResponse(responseCode = "201", description = "Usuário criado com sucesso")
     @ApiResponse(responseCode = "403", description = "Falha ao criar usuário")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Erro interno no servidor")
@@ -45,6 +45,7 @@ public class UserController {
     @Operation(summary = "Get User By Id",
             description = "Localiza usuário pelo ID.")
     @ApiResponse(responseCode = "200", description = "Usuário encontrado com sucesso")
+    @ApiResponse(responseCode = "400", description = "ID de usuário inválido")
     @ApiResponse(responseCode = "404", description = "Nenhum usuário localizado")
     @ApiResponse(responseCode = "500", description = "Erro interno no servidor")
     public ResponseEntity<UserOutDTO> getUserByID(@RequestParam("id")
