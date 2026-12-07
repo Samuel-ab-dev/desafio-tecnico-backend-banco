@@ -20,12 +20,9 @@ public interface UserConverter {
 
     UserInDTO toUserInDto(UserEntity entity);
 
-    List<UserEntity> toUserEntityList(List<UserInDTO> dto);
 
-    List<UserInDTO> toUserInDtoList(List<UserEntity> entity);
 
     //response converter
-    UserEntity toUserEntity(UserOutDTO dto);
 
     UserOutDTO toUserOutDto(UserEntity entity);
 

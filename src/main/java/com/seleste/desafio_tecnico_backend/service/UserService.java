@@ -22,25 +22,6 @@ public class UserService {
     private final UserRepository repository;
     private final UserConverter converter;
 
-    public void validateTransaction(UserEntity sender, BigDecimal amount) {
-        if (sender.getUserTypes() == UserTypes.MERCHANT) {
-            throw new UnauthorizedException("Usuário lojista não é autorizado a realizar transações");
-        }
-        if (sender.getBalance().compareTo(amount) < 0) {
-            throw new InsufficientBalanceException("Saldo de envio insuficiente");
-        }
-    }
-
-    public UserEntity getUserEntityByDocumentation(String documentation) {
-        return repository.findUserByDocumentation(documentation)
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Usuário não encontrado"));
-    }
-
-
-    public UserOutDTO findUserByDocumentation(String documentation) {
-        return converter.toUserOutDto(getUserEntityByDocumentation(documentation));
-    }
 
     public UserEntity getUserEntityByID(Long id) {
         return repository.findUserById(id).orElseThrow(() ->
@@ -51,22 +32,16 @@ public class UserService {
         return converter.toUserOutDto(getUserEntityByID(id));
     }
 
-    public UserOutDTO saveUser(UserInDTO inDTO) {
+    public UserOutDTO saveUser(UserInDTO inDTO) throws Throwable {
         UserEntity user = converter.toUserEntity(inDTO);
+        emailVerification(inDTO.email());
         UserEntity savedUser = repository.save(user);
         return converter.toUserOutDto(savedUser);
     }
 
-    public UserOutDTO createUser(UserInDTO dto) throws Throwable {
-        UserEntity newUser = converter.toUserEntity(dto);
-        emailVerification(dto.email());
-        newUser = repository.save(newUser);
-        return converter.toUserOutDto(newUser);
-    }
-
-    public void emailVerification(String email) throws Throwable {
+    public void emailVerification(String email) {
         if (existingEmail(email)) {
-            throw new IllegalArgumentException("Email já cadastrado: " + email);
+            throw new IllegalArgumentException("Email já cadastrado");
         }
     }
 
