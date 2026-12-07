@@ -20,11 +20,11 @@ public class TransactionEntity {
     private Long id;
     @Column
     private BigDecimal amount;
-    @ManyToOne
-    @JoinColumn(name = "sender_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "sender_id", nullable = false)
     private UserEntity sender;
-    @ManyToOne
-    @JoinColumn(name = "receiver_id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "receiver_id", nullable = false)
     private UserEntity receiver;
     @Column(name = "timestamp")
     private LocalDateTime timestamp;

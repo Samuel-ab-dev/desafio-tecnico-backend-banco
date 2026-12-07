@@ -24,12 +24,13 @@ public class UserEntity {
     private String lastName;
     @Column(nullable = false, unique = true, name = "email")
     private String email;
-    @Column(nullable = false, unique = true, name = "email")
+    @Column(nullable = false, unique = true, name = "documentation")
     private String documentation;
     @Column(name = "password")
     private String password;
     @Column(name = "balance")
     private BigDecimal balance;
+    @Enumerated(EnumType.STRING)
     @Column(name = "userType")
     private UserTypes userTypes;
 }
