@@ -17,6 +17,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -26,7 +27,9 @@ public class TransactionConverterTests {
 
     TransactionInDTO inDTO;
     TransactionOutDTO outDTO;
+    List<TransactionOutDTO> outDTOList;
     TransactionEntity entity;
+    List<TransactionEntity> entityList;
     LocalDateTime dateTime;
     UserEntity sender;
     UserEntity receiver;
@@ -66,6 +69,8 @@ public class TransactionConverterTests {
                 .timestamp(dateTime)
                 .build();
 
+        entityList = List.of(entity);
+
         inDTO = TransactionInDTOFixture.build(
                 new BigDecimal("28.33"),
                 2L,
@@ -94,6 +99,8 @@ public class TransactionConverterTests {
                         UserTypes.COMMON),
                 dateTime
         );
+
+        outDTOList = List.of(outDTO);
     }
 
     @Test
@@ -109,5 +116,21 @@ public class TransactionConverterTests {
         TransactionInDTO result = converter.toTransactionInDTO(entity);
         assertNotNull(result);
         assertEquals(inDTO, result);
+    }
+
+    @Test
+    void mustConvertToOutDTO() {
+        entity.setId(1L);
+        TransactionOutDTO result = converter.toTransactionOutDTO(entity);
+        assertNotNull(result);
+        assertEquals(outDTO, result);
+    }
+
+    @Test
+    void mustConvertToOutDTOList() {
+        entity.setId(1L);
+        List<TransactionOutDTO> result = converter.toTransactionOutDTOList(entityList);
+        assertNotNull(result);
+        assertEquals(outDTOList, result);
     }
 }

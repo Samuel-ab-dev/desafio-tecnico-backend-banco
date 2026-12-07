@@ -27,21 +27,6 @@ public interface TransactionConverter {
     @Mapping(target = "receiverId", source = "receiver.id")
     TransactionInDTO toTransactionInDTO(TransactionEntity entity);
 
-    default List<TransactionEntity> toTransactionEntityList(List<TransactionInDTO> dto,
-                                                            UserEntity sender,
-                                                            UserEntity receiver) {
-
-        if (dto == null) {
-            return null;
-        }
-
-        return dto.stream()
-                .map(item -> toTransactionEntity(item, sender, receiver))
-                .toList();
-    }
-
-    List<TransactionInDTO> toTransactionInDTOList(List<TransactionEntity> entity);
-
     //response converter
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "sender", source = "sender")
