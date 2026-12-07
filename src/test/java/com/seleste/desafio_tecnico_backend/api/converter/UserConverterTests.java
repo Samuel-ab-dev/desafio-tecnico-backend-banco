@@ -63,7 +63,6 @@ public class UserConverterTests {
                 "Menezes",
                 "teste@test.com",
                 "999888333999",
-                "passwordtest",
                 new BigDecimal("28.33"),
                 UserTypes.COMMON
         );

@@ -166,7 +166,6 @@ public class TransactionControllerTests {
                 "Silva",
                 "receiver@test.com",
                 "111222333444",
-                "passwordtest",
                 new BigDecimal("100.00"),
                 UserTypes.COMMON
         );
@@ -176,7 +175,6 @@ public class TransactionControllerTests {
                 "Menezes",
                 "senderInvalid@test.com",
                 "999888333299",
-                "passwordtest",
                 new BigDecimal("100.00"),
                 UserTypes.MERCHANT
                 );
@@ -187,7 +185,6 @@ public class TransactionControllerTests {
                 "Meneze",
                 "sender@test.com",
                 "999888333999",
-                "passwordtest",
                 new BigDecimal("100.00"),
                 UserTypes.COMMON
         );
@@ -206,7 +203,6 @@ public class TransactionControllerTests {
                 "Menezes",
                 "senderNoAmount@test.com",
                 "999888333199",
-                "passwordtest",
                 BigDecimal.ZERO,
                 UserTypes.COMMON
         );

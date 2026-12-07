@@ -29,7 +29,7 @@ A aplicação é documentada utilizando Swagger/OpenAPI e recebe utiliza o Sonar
 * Infrastructure: reúne configurações de segurança, componentes técnicos, exceções e seus tratamentos.
 
 ## ENDPOINTS
-A API apresenta os seguintes endpoints para criação de usuários, localização de usuários por ID, criação de transações e localizar transações por período 
+A API apresenta os seguintes endpoints para criação de usuários, localização de usuários por ID, criação de transações e localizar transações por período
 de data e hora
 URL Base: http://localhost:8080
 
@@ -58,7 +58,7 @@ de dinheiro do cliente. O tipo de usuário é dividido entre comum(COMMON) e loj
 500: Erro interno no servidor.
 ```
 
-### GET /users 
+### GET /users
 **Responsabilidade:**
 Consulta todos os usuários da aplicação, retornando seu ID de verificação.
 
@@ -71,7 +71,6 @@ Consulta todos os usuários da aplicação, retornando seu ID de verificação.
   "lastName": "string",
   "email": "string",
   "documentation": "string",
-  "password": "string",
   "balance": 0,
   "userTypes": "COMMON"
 }
@@ -105,7 +104,6 @@ GET /users/find?id=1
   "lastName": "string",
   "email": "string",
   "documentation": "string",
-  "password": "string",
   "balance": 0,
   "userTypes": "COMMON"
 }
@@ -166,7 +164,6 @@ GET /transactions/findTransactions?initialDate=0000-00-00T00:00:00&finishDate=00
       "lastName": "string",
       "email": "string",
       "documentation": "string",
-      "password": "string",
       "balance": 0,
       "userTypes": "COMMON"
     },
@@ -176,7 +173,6 @@ GET /transactions/findTransactions?initialDate=0000-00-00T00:00:00&finishDate=00
       "lastName": "string",
       "email": "string",
       "documentation": "string",
-      "password": "string",
       "balance": 0,
       "userTypes": "COMMON"
     },
@@ -199,7 +195,7 @@ as respostas a erros.
 * InvalidTransactionException: representa erros relacionados às regras para realizar um transação na aplicação.
 * InsufficientBalanceException: representa quantia insuficiente no momento de realizar a transação, como valor 0 ou negativo.
 * ResourceNotFoundException: representa recursos não encontrados.
-* UnauthorizedException: representa falha na autorização ou autenticação na criação/requisição de usuários e transações. 
+* UnauthorizedException: representa falha na autorização ou autenticação na criação/requisição de usuários e transações.
 
 As respostas são disponibilizadas em formato JSON, contendo
 informações relevantes sobre o erro.
@@ -218,7 +214,7 @@ informações relevantes sobre o erro.
 ## Testes automatizados
 A aplicação utiliza JUnit 5 e Mockito para a implementação de testes automatizados, com foco na validação das regras de negócio e no comportamento dos serviços.
 
-Os testes unitários são desenvolvidos para verificar diferentes cenários de execução, incluindo operações bem-sucedidas, dados inválidos, recursos inexistentes 
+Os testes unitários são desenvolvidos para verificar diferentes cenários de execução, incluindo operações bem-sucedidas, dados inválidos, recursos inexistentes
 e falhas de autorização.
 **Estratégia de testes:**
 

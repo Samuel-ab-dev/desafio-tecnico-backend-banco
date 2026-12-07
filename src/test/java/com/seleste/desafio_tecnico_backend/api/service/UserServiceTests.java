@@ -82,7 +82,6 @@ public class UserServiceTests {
                 "Menezes",
                 "teste@test.com",
                 "999888333999",
-                "passwordtest",
                 new BigDecimal("28.33"),
                 UserTypes.COMMON
         );

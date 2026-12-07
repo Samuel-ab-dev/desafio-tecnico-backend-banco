@@ -10,7 +10,6 @@ public record UserOutDTO(
         String lastName,
         String email,
         String documentation,
-        String password,
         BigDecimal balance,
         UserTypes userTypes
 ) {

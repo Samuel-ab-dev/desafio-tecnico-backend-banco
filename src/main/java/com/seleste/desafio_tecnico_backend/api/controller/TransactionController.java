@@ -23,8 +23,9 @@ public class TransactionController {
     private final TransactionService service;
 
     @PostMapping
-    @Operation(summary = "Create Transaction", description = "Cria nova transição.")
-    @ApiResponse(responseCode = "200", description = "Transação criada com sucesso")
+    @Operation(summary = "Create Transaction", description = "Cria nova transação.")
+    @ApiResponse(responseCode = "201", description = "Transação criada com sucesso")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "403", description = "Falha ao criar transação")
     @ApiResponse(responseCode = "500", description = "Erro interno no servidor")
     public ResponseEntity<TransactionOutDTO> createTransaction(
@@ -37,6 +38,7 @@ public class TransactionController {
     @Operation(summary = "Find Transaction By Timestamp",
             description = "Encontra transações por data e hora.")
     @ApiResponse(responseCode = "200", description = "Transação encontrada com sucesso")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "404", description = "Falha ao localizar transações")
     @ApiResponse(responseCode = "500", description = "Erro interno no servidor")
     public ResponseEntity<List<TransactionOutDTO>> findTransactionTimestamp(

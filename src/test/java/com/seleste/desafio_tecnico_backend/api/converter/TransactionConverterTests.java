@@ -86,7 +86,6 @@ public class TransactionConverterTests {
                         "Menezes",
                         "sender@test.com",
                         "999888333999",
-                        "passwordtest",
                         new BigDecimal("100.00"),
                         UserTypes.COMMON),
                 UserOutDTOFixture.build(2L,
@@ -94,7 +93,6 @@ public class TransactionConverterTests {
                         "Silva",
                         "receiver@test.com",
                         "111222333444",
-                        "passwordtest",
                         new BigDecimal("50.00"),
                         UserTypes.COMMON),
                 dateTime
