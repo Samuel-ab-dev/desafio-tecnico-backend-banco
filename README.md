@@ -225,8 +225,8 @@ Os testes unitários dos serviços verificam:
 - Tratamento de exceções em operações inválidas.
 - Comportamento da aplicação diante de falhas de autorização.
 - Persistência e publicação de eventos após a conclusão de transações.
-  O Mockito é utilizado para simular dependências, como repositórios, serviços externos e componentes de integração,
-  permitindo testar as regras de negócio de maneira isolada.
+O Mockito é utilizado para simular dependências, como repositórios, serviços externos e componentes de integração,
+permitindo testar as regras de negócio de maneira isolada.
 
 Os testes de contexto do Spring Boot são utilizados separadamente para verificar a inicialização e a configuração da aplicação.
 Cobertura de testes
